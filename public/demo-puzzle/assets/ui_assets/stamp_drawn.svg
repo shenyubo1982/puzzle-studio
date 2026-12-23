@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440" fill="none">
+  <defs>
+    <filter id="stShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3A1A0E" flood-opacity="0.22"/>
+    </filter>
+    <linearGradient id="sealRim" x1="60" y1="60" x2="380" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D95E32"/>
+      <stop offset="55%" stop-color="#B94122"/>
+      <stop offset="100%" stop-color="#9A3018"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-14 220 220)" filter="url(#stShadow)">
+    <circle cx="220" cy="220" r="168" fill="#FFF9F0" fill-opacity="0.90"/>
+    <circle cx="220" cy="220" r="164" stroke="url(#sealRim)" stroke-width="10"/>
+    <circle cx="220" cy="220" r="144" stroke="#D97A4A" stroke-width="3" stroke-dasharray="10 7"/>
+    <rect x="42" y="170" width="356" height="100" rx="18" fill="url(#sealRim)" stroke="#FFF3DF" stroke-width="5"/>
+    <text x="220" y="236" text-anchor="middle" fill="#FFF9F0" font-family="Hiragino Sans GB, PingFang SC, STHeiti, sans-serif" font-size="58" font-weight="700" letter-spacing="10">已抽奖</text>
+    <text x="220" y="130" text-anchor="middle" fill="#B94122" font-family="Hiragino Sans GB, PingFang SC, STHeiti, sans-serif" font-size="24" font-weight="700" letter-spacing="4">★ 拼图已完成 ★</text>
+    <g transform="translate(132, 302)">
+      <path d="M2 12 L9 19 L22 5" stroke="#B94122" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="32" y="19" fill="#B94122" font-family="Hiragino Sans GB, PingFang SC, STHeiti, sans-serif" font-size="22" font-weight="700" letter-spacing="3">已完成抽奖</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,280 @@
+.pzb-frame,
+.pzb-frame *,
+.pzm-backdrop,
+.pzm-backdrop * {
+  box-sizing: border-box;
+}
+/* Standalone CSS for src/components/puzzle/ — portable to any React app */
+.pzb-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 6px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f8d990, #e69e3e);
+  box-shadow: 0 10px 26px rgba(173, 102, 24, 0.22);
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.pzb-frame.is-complete {
+  background: linear-gradient(145deg, #ffe48f, #f47b2b, #ffd466);
+  box-shadow:
+    0 0 0 3px rgba(255, 212, 102, 0.48),
+    0 12px 30px rgba(244, 123, 43, 0.34);
+}
+
+.pzb-frame.is-drawn {
+  background: linear-gradient(145deg, #e2cbb0, #c7a785);
+  box-shadow: 0 6px 16px rgba(120, 88, 54, 0.16);
+}
+
+.pzb-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #dfe3e8;
+}
+
+.pzb-abs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.pzb-layer {
+  z-index: 10;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.32s ease,
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pzb-layer.lit {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pzb-complete {
+  z-index: 30;
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    filter 0.35s ease;
+}
+
+.pzb-complete.show {
+  opacity: 1;
+}
+
+.pzb-complete.softened {
+  filter: saturate(0.74) contrast(0.94) brightness(1.03);
+}
+
+.pzb-drawn {
+  z-index: 35;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+}
+
+.pzb-drawn.show {
+  opacity: 1;
+}
+
+.pzb-stamp-overlay {
+  position: absolute;
+  top: 2.8%;
+  right: 2.8%;
+  width: 33%;
+  height: 33%;
+  object-fit: contain;
+  z-index: 35;
+  pointer-events: none;
+  animation: pzb-stamp-slam 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pzb-stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.8) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.94) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.pzb-complete-ribbon {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%) translateY(8px);
+  height: 32px;
+  z-index: 32;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.pzb-complete-ribbon.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.pzb-hit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+}
+
+.pzb-hit-path {
+  fill: transparent;
+  cursor: pointer;
+  transition: fill 0.16s ease;
+}
+
+.pzb-hit-path:hover {
+  fill: rgba(255, 224, 130, 0.2);
+}
+
+/* Modals */
+.pzm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 16, 10, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: pzm-fade 0.2s ease;
+}
+
+@keyframes pzm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pzm-card {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 24px;
+  padding: 24px 20px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, #fffdf8 0%, #fff2df 100%);
+  border: 2px solid #f6cf86;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.4);
+  color: #2e2018;
+}
+
+.pzm-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  color: #e0661a;
+  letter-spacing: 0.04em;
+}
+
+.pzm-title {
+  margin: 6px 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.pzm-desc {
+  margin: 0;
+  font-size: 12px;
+  color: #7b6659;
+}
+
+.pzm-glow-stage {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin: 12px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pzm-glow-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: pzm-spin 14s linear infinite;
+}
+
+@keyframes pzm-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pzm-piece-img {
+  position: relative;
+  z-index: 2;
+  max-width: 158px;
+  max-height: 168px;
+  object-fit: contain;
+  animation: pzm-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pzm-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pzm-cta {
+  width: 100%;
+  min-height: 46px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f79432, #e6621c);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(230, 98, 28, 0.32);
+}
+
+.pzm-secondary {
+  margin-top: 8px;
+  background: transparent;
+  border: none;
+  color: #8a796b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
